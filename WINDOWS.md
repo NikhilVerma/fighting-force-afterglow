@@ -1,6 +1,6 @@
 # Windows setup
 
-These instructions describe the preview. Check [Releases](https://github.com/NikhilVerma/fighting-force-afterglow/releases) for availability.
+Start with the [Windows preview release](https://github.com/NikhilVerma/fighting-force-afterglow/releases/tag/v0.1.0).
 
 ## Check your edition
 
@@ -22,10 +22,18 @@ If the checksum differs, leave the original alone. Please report the edition, si
 
 ## Install the preview
 
-1. When available, download the **Windows x64 ZIP** attached to the release. GitHub also offers automatic source archives of this project page. Those archives cannot launch the game.
+1. Download the **Windows x64 ZIP** attached to the release. GitHub also offers automatic source archives of this project page. Those archives cannot launch the game.
 2. Check the ZIP's SHA-256 against the value on the release page. Extract it into a temporary folder and read the included notes.
-3. Copy `Fighting Force - Afterglow.exe` and the accompanying notices into the folder with `FFORCE.EXE`. Keep the original files intact. If Windows asks to overwrite an original game file, stop and check the selected folder and archive.
+3. Keep the notices. Copy `Fighting Force - Afterglow.exe` into the folder with `FFORCE.EXE`. Keep the original files intact. If Windows asks to overwrite an original game file, stop and check the selected folder and archive.
 4. Launch `Fighting Force - Afterglow.exe`. No Rust, Python or mod manager installation is required.
+
+To verify the download in PowerShell, open the folder where you saved the ZIP and run
+
+```powershell
+Get-FileHash -LiteralPath .\Fighting-Force-PC-Rebuild-v0.1.0-windows-x64.zip -Algorithm SHA256
+```
+
+Compare all 64 digits with the ZIP checksum in the release notes. The original game and the ZIP have different checksums. If the download differs from the listing, discard it.
 
 ## Choose the look
 

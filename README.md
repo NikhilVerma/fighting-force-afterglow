@@ -11,9 +11,19 @@
 | Controls | Modern or classic timing | Modern or classic timing |
 | Play | Solo or two players on the same PC | Solo or two players on the same PC |
 
-## Windows preview
+## Try the Windows preview
 
-The project is in private testing. There is no public download yet. [Releases](https://github.com/NikhilVerma/fighting-force-afterglow/releases) will carry the Windows x64 ZIP, checksums and version-specific notes.
+**[Download the Windows x64 ZIP](https://github.com/NikhilVerma/fighting-force-afterglow/releases/download/v0.1.0/Fighting-Force-PC-Rebuild-v0.1.0-windows-x64.zip)** · [Release notes and checksum](https://github.com/NikhilVerma/fighting-force-afterglow/releases/tag/v0.1.0) · [Before and after in nine views (PDF)](https://github.com/NikhilVerma/fighting-force-afterglow/releases/download/v0.1.0/Fighting-Force-Classic-vs-Afterglow-v0.1.0.pdf)
+
+Check [which PC edition you have](WINDOWS.md#check-your-edition). Extract the ZIP and copy `Fighting Force - Afterglow.exe` beside the original `FFORCE.EXE`. Launch the new program. The ZIP contains the program, setup notes and credits. Your own installation supplies the game.
+
+For a quick comparison, start in Car Park. Walk up to the police car, pause, choose **Afterglow** and resume. Watch the light on the wet road and the shadows under the wheels. Change back to **Classic** in the same menu without losing your place.
+
+| [Watch Classic and Afterglow](https://youtu.be/E2xRQQBn47g) | [Watch local co-op](https://youtu.be/H3lc37HT8OQ) |
+| --- | --- |
+| [![Hawk beside the police car in Classic](https://i.ytimg.com/vi/E2xRQQBn47g/hqdefault.jpg)](https://youtu.be/E2xRQQBn47g) | [![Hawk and Mace fighting together in Afterglow](https://i.ytimg.com/vi/H3lc37HT8OQ/hqdefault.jpg)](https://youtu.be/H3lc37HT8OQ) |
+
+Both clips were recorded on Windows with scripted inputs. The first page of the gallery shows an actual capture of the 1997 PC release alongside the rebuild. The other pairs compare graphics choices in the new engine.
 
 You need a compatible original **Windows PC** installation. Only one executable revision has been tested. Compatibility with **Fighting Force Collection** is unverified.
 

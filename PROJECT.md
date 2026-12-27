@@ -16,7 +16,7 @@ There are differences in combat timing, collision, animation, camera and scripte
 
 ## Credits and AI use
 
-- The original Fighting Force was developed by Core Design and published by Eidos Interactive. The game, name and assets belong to their respective rights holders.
+- The original Fighting Force was developed by Core Design and published by Eidos Interactive. Fighting Force © Square Enix. The game, name and assets belong to their respective rights holders.
 - The rebuild uses Rust, Bevy, egui and bevy_egui. The menu uses Barlow and Barlow Condensed by the Barlow Project Authors.
 - The optional lighting uses environments from Poly Haven, including Venice Sunset, Empty Warehouse 01 and Kloofendal 48d Partly Cloudy.
 - OpenAI Codex and Claude generated a substantial share of the implementation, testing tools and documentation under human direction. OpenAI image generation produced optional high-resolution surface artwork. The Classic artwork comes from the player's game.

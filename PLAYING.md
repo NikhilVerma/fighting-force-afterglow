@@ -29,6 +29,6 @@ Solo and co-op have separate quick saves. Both actions are available in the paus
 
 ## Help us reproduce a problem
 
-Note the preview version, level, fighters, solo or co-op, control type and graphics choice. Describe the last action you took, what you saw and what you expected.
+[Report an issue](https://github.com/NikhilVerma/fighting-force-afterglow/issues/new?template=windows.yml) with the preview version, level, fighters, solo or co-op, control type and graphics choice. Describe the last action you took, what you saw and what you expected.
 
 **F8** writes a local report and tries to save a screenshot. It does not post a report. Check the files under `%LOCALAPPDATA%\Fighting Force Remaster\Logs` before sharing anything. Remove any personal information. Do not upload the whole folder, private logs, saves or game files.

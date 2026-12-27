@@ -1,0 +1,51 @@
+name: Windows preview feedback
+description: Report a problem with setup, controls, gameplay, graphics or sound.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report is public. Keep game files, saves, personal paths and F8 bundles on your computer.
+        F8 saves a report locally. You can use it to recall what happened.
+  - type: input
+    id: version
+    attributes:
+      label: Preview version
+      description: Give the version from the ZIP or release page.
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: input
+    id: scene
+    attributes:
+      label: Where did it happen?
+      description: Name the level and fighter, menu or installation step.
+      placeholder: Car Park with Hawk, at the police car
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Graphics
+      options:
+        - Classic
+        - Afterglow with higher-resolution textures
+        - Afterglow with original textures
+        - Both graphics modes
+        - Unsure or unable to launch
+  - type: input
+    id: controls
+    attributes:
+      label: Players and controls
+      placeholder: Solo keyboard, Modern controls
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: What did you do and what happened?
+      description: Include the last button pressed and what you expected to see or hear. For an error, share only its text and remove private details.
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Windows version and graphics card
+      description: Helpful for problems starting or rendering the game.
