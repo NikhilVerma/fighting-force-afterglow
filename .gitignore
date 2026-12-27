@@ -1,0 +1,29 @@
+# Rust and local build products
+target/
+*.pdb
+*.exe
+*.dll
+*.lib
+*.obj
+__pycache__/
+*.pyc
+
+# Local game data, captures and saves
+[Ww][Aa][Dd][Ss]/
+*.[Ww][Aa][Dd]
+*.[Ee][Xx][Ee]
+*.[Aa][Cc][Hh]
+*.[Aa][Dd][Tt]
+*.[Mm][Oo][Dd]
+*.[Mm][Pp][Dd]
+*.zip
+*.7z
+*.mp4
+*.log
+*.dmp
+*.sav
+.work/
+sessions/
+reports/
+.env
+.DS_Store

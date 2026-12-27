@@ -22,7 +22,7 @@ If the checksum differs, leave the original alone. Please report the edition, si
 
 ## Install the preview
 
-1. Download the **Windows x64 ZIP** attached to the release. GitHub also offers automatic source archives of this project page. Those archives cannot launch the game.
+1. Download the **Windows x64 ZIP** attached to the release. The automatic archives on that release point to the original guide-only tag. To compile the program, use the [separate source snapshot and build guide](BUILDING.md).
 2. Check the ZIP's SHA-256 against the value on the release page. Extract it into a temporary folder and read the included notes.
 3. Keep the notices. Copy `Fighting Force - Afterglow.exe` into the folder with `FFORCE.EXE`. Keep the original files intact. If Windows asks to overwrite an original game file, stop and check the selected folder and archive.
 4. Launch `Fighting Force - Afterglow.exe`. No Rust, Python or mod manager installation is required.

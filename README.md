@@ -11,6 +11,8 @@
 | Controls | Modern or classic timing | Modern or classic timing |
 | Play | Solo or two players on the same PC | Solo or two players on the same PC |
 
+[Get the Rust source](https://github.com/NikhilVerma/fighting-force-afterglow/archive/refs/tags/source-v0.1.0.zip) · [Build on Windows](BUILDING.md) · [Credits and source scope](PROJECT.md#source-and-credits)
+
 ## Try the Windows preview
 
 **[Download the Windows x64 ZIP](https://github.com/NikhilVerma/fighting-force-afterglow/releases/download/v0.1.0/Fighting-Force-PC-Rebuild-v0.1.0-windows-x64.zip)** · [Release notes and checksum](https://github.com/NikhilVerma/fighting-force-afterglow/releases/tag/v0.1.0) · [Before and after in nine views (PDF)](https://github.com/NikhilVerma/fighting-force-afterglow/releases/download/v0.1.0/Fighting-Force-Classic-vs-Afterglow-v0.1.0.pdf)
@@ -25,7 +27,11 @@ For a quick comparison, start in Car Park. Walk up to the police car, pause, cho
 
 Both clips were recorded on Windows with scripted inputs. The first page of the gallery shows an actual capture of the 1997 PC release alongside the rebuild. The other pairs compare graphics choices in the new engine.
 
-You need a compatible original **Windows PC** installation. Only one executable revision has been tested. Compatibility with **Fighting Force Collection** is unverified.
+## Build it yourself
+
+[Download the Windows preview's Rust source](https://github.com/NikhilVerma/fighting-force-afterglow/archive/refs/tags/source-v0.1.0.zip) or [browse the Bevy host](native/bevy_mvp/src/bin/remaster.rs) and [game core](native/pc_first_level_core.rs). Follow the [Windows build guide](BUILDING.md) to check the source files and build the executable. You need the original game to **play**. You can **compile** without it.
+
+You need a compatible original **Windows PC** installation to play. Only one executable revision has been tested. Compatibility with **Fighting Force Collection** is unverified.
 
 - [Check your installation, switch graphics or remove the app](WINDOWS.md)
 - [Find your moves, set up two controllers and report a problem](PLAYING.md)

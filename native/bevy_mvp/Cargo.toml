@@ -1,0 +1,59 @@
+[package]
+name = "fighting-force-native"
+version = "0.1.0"
+edition = "2024"
+default-run = "remaster"
+publish = false
+autobins = false
+
+[[bin]]
+name = "remaster"
+path = "src/bin/remaster.rs"
+
+[features]
+default = ["distribution"]
+owner-data = ["fighting-force-pc-core/owner-data"]
+# Minimal logging for external review. This flag grants no distribution rights.
+distribution = ["owner-data"]
+
+[dependencies]
+ab_glyph_rasterizer = "=0.1.10"
+blake3 = "=1.8.7"
+# Bevy's "3d" group bundles three display tables. Use the same renderer
+# features without those tables. Afterglow applies its curve in the shader.
+bevy = { version = "=0.20.1", default-features = false, features = [
+    "2d", "ui", "audio", "wav", "bevy_solari",
+    "bevy_light", "bevy_mikktspace", "ktx2", "morph_animation", "morph",
+    "smaa_luts", "zstd_rust", "bevy_anti_alias", "bevy_gltf", "bevy_pbr",
+    "gltf_animation",
+] }
+fighting-force-pc-core = { path = "..", default-features = false }
+cpal = "=0.17.3"
+serde_json = "1"
+serde = { version = "1", features = ["derive"] }
+bevy_egui = { version = "=0.43.1", default-features = false, features = ["default_fonts", "render", "bevy_ui"] }
+bytemuck = { version = "1", features = ["derive"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "=0.61.2", features = ["Win32_Storage_FileSystem", "Win32_UI_WindowsAndMessaging"] }
+
+[target.'cfg(windows)'.build-dependencies]
+find-msvc-tools = "=0.1.14"
+
+[profile.dev]
+opt-level = 1
+# Retain dependency source locations without full type/local-variable debug data.
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+opt-level = 3
+
+# Keep source-line backtraces without full native-package type/local debug data.
+[profile.dev.package.fighting-force-native]
+debug = "line-tables-only"
+split-debuginfo = "packed"
+
+# Unit-test symbols are disposable; avoid the measured multi-minute dsymutil pass.
+# Keep normal feedback-build line tables and packed symbols above.
+[profile.test.package.fighting-force-native]
+debug = 0

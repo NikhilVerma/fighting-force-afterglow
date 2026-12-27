@@ -1,0 +1,6 @@
+* text=auto
+native/** -text
+SOURCE.sha256 text eol=lf
+THIRD-PARTY-NOTICES.txt -text
+*.py text eol=lf
+*.md text eol=lf

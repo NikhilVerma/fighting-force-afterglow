@@ -22,4 +22,15 @@ There are differences in combat timing, collision, animation, camera and scripte
 - OpenAI Codex and Claude generated a substantial share of the implementation, testing tools and documentation under human direction. OpenAI image generation produced optional high-resolution surface artwork. The Classic artwork comes from the player's game.
 - Development uses scripted input and a separate screen-reading agent to check play. Recorded comparisons and gameplay videos should be read with their individual captions.
 
-This repository is for player documentation and release information. The research history, extracted materials and original game files are excluded. There is no open-source code release or license grant here.
+## Source and credits
+
+The [Rust build instructions](BUILDING.md) cover the Windows preview. The [recorded inputs](SOURCE.sha256) include Rust, shaders, build metadata, fonts, the program icon and the optional graphics resources. The compatibility code uses numeric offsets, IDs, sizes, starting parameters and timing values from the PC version. The [material index](native/bevy_mvp/art/afterglow/textures.index) matches texture digests to remaster materials. The player supplies the original textures.
+
+The original executable, game archives, disassembly, decompiler output, memory snapshots, test recordings and development history are outside this source tree. The PC program is read as a data file.
+
+- The [third-party notices](THIRD-PARTY-NOTICES.txt) accompany the Windows app. The [Bevy shader credits](native/bevy_mvp/art/licenses/Bevy-Credits.txt) and [Barlow font license](native/bevy_mvp/art/type/OFL.txt) are included with the source.
+- The noise functions in the optional city and sky shaders use a variation of [Hash without Sine](https://www.shadertoy.com/view/4djSRW) by David Hoskins. See the [MIT notice](SHADER-NOTICE.txt).
+- The lighting maps use [Venice Sunset](https://polyhaven.com/a/venice_sunset), [Empty Warehouse 01](https://polyhaven.com/a/empty_warehouse_01) and [Kloofendal 48d Partly Cloudy](https://polyhaven.com/a/kloofendal_48d_partly_cloudy) from Poly Haven under [CC0](https://polyhaven.com/license).
+- The city, fixtures, wardrobe, paving and paving-height PNGs under [Afterglow art](native/bevy_mvp/art/afterglow) are generated surface resources. They are separate from the original game artwork.
+
+The source is public for review and local builds. No project-wide open-source license has been selected. Third-party components retain their own terms. No rights to the original game or its assets are granted here.

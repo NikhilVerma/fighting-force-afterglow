@@ -1,0 +1,20 @@
+[package]
+name = "fighting-force-pc-core"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+path = "pc_first_level_core.rs"
+
+[features]
+default = ["owner-data"]
+# Load the campaign catalog from the player's verified PC installation.
+# Historical standalone comparison programs still use their private fixtures.
+owner-data = ["dep:blake3"]
+
+[dependencies]
+blake3 = { version = "=1.8.7", optional = true }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+cpal = "=0.17.3"
