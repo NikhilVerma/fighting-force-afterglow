@@ -1,0 +1,108 @@
+name: Windows build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build unsigned Windows x64 candidate
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-2025
+    timeout-minutes: 120
+    env:
+      RUSTUP_TOOLCHAIN: 1.98.1-x86_64-pc-windows-msvc
+      CARGO_TERM_COLOR: never
+    steps:
+      - name: Check out the selected commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+
+      - name: Check the public source manifest
+        shell: python
+        run: |
+          import subprocess
+          import sys
+          from pathlib import Path
+          subprocess.run([sys.executable, "-B", "build_windows.py", "--check"], check=True)
+          listed = {line.split("  ", 1)[1] for line in Path("SOURCE.sha256").read_text().splitlines()}
+          tracked = subprocess.check_output(["git", "ls-files", "--", "native"], text=True).splitlines()
+          if set(tracked) != listed:
+              sys.exit("The manifest must cover every tracked native input")
+
+      - name: Install Rust and select a fresh output folder
+        run: |
+          rustup toolchain install $env:RUSTUP_TOOLCHAIN --profile minimal --no-self-update
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          rustc -Vv
+          cargo -V
+          "CARGO_TARGET_DIR=$env:RUNNER_TEMP\ff-build" >> $env:GITHUB_ENV
+
+      - name: Compile the distribution build without game data
+        run: python -B build_windows.py
+
+      - name: Check the Windows architecture
+        shell: python
+        run: |
+          import os
+          import struct
+          from pathlib import Path
+          exe = Path(os.environ["CARGO_TARGET_DIR"]) / "debug" / "remaster.exe"
+          with exe.open("rb") as stream:
+              if stream.read(2) != b"MZ":
+                  raise SystemExit("Missing Windows executable header")
+              stream.seek(60)
+              stream.seek(struct.unpack("<I", stream.read(4))[0])
+              if stream.read(6) != b"PE\0\0\x64\x86":
+                  raise SystemExit("Expected an AMD64 PE")
+
+      - name: Check the executable and stage only the candidate and notices
+        run: |
+          $exe = Join-Path $env:CARGO_TARGET_DIR 'debug\remaster.exe'
+          $info = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($exe)
+          $version = python -c "import tomllib; print(tomllib.load(open('native/bevy_mvp/Cargo.toml','rb'))['package']['version'])"
+          if ($LASTEXITCODE -or !$version) { throw 'Cannot read the package version' }
+          $name = 'Fighting Force - Afterglow.exe'
+          if ($info.ProductName -cne 'Fighting Force - Afterglow' -or
+              $info.OriginalFilename -cne $name -or $info.FileVersion -cne $version -or
+              $info.ProductVersion -cne $version) { throw 'Unexpected Windows version resource' }
+          if ((Get-AuthenticodeSignature -LiteralPath $exe).Status -ne 'NotSigned') {
+            throw 'Expected a fresh, unsigned build'
+          }
+          $out = New-Item -ItemType Directory -Path (Join-Path $env:RUNNER_TEMP 'candidate')
+          Copy-Item -LiteralPath $exe -Destination (Join-Path $out.FullName $name)
+          Copy-Item -LiteralPath 'LICENSE','THIRD-PARTY-NOTICES.txt','SHADER-NOTICE.txt' -Destination $out.FullName
+          $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $exe).Hash.ToLowerInvariant()
+          $manifest = (Get-FileHash -Algorithm SHA256 -LiteralPath 'SOURCE.sha256').Hash.ToLowerInvariant()
+          $url = "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID/attempts/$env:GITHUB_RUN_ATTEMPT"
+          $receipt = [ordered]@{
+            file = $name
+            version = $version
+            signed = $false
+            sha256 = $hash
+            commit = $env:GITHUB_SHA
+            manifest_sha256 = $manifest
+            build = $url
+            rust = $env:RUSTUP_TOOLCHAIN
+          }
+          $receipt | ConvertTo-Json | Set-Content -Encoding utf8NoBOM (Join-Path $out.FullName 'BUILD.json')
+          "### $name $version (unsigned)" >> $env:GITHUB_STEP_SUMMARY
+          "Commit $env:GITHUB_SHA" >> $env:GITHUB_STEP_SUMMARY
+          "" >> $env:GITHUB_STEP_SUMMARY
+          "EXE SHA-256 $hash" >> $env:GITHUB_STEP_SUMMARY
+
+      - name: Keep this build for review
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: afterglow-unsigned-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/candidate/
+          if-no-files-found: error
+          retention-days: 7

@@ -493,6 +493,15 @@ Afterglow adapted the following shaders in src/remaster for cinematics.
 * cinematic_fog_fragment.wesl adapts forward_io.wesl and pbr.wesl. The
   fragment inputs and lighting path carry vertex fog into the final color.
 
+Afterglow also uses Bevy 0.20.1 prepass code for animated characters.
+
+* actor_motion.wesl adapts prepass/prepass.wesl with per-vertex motion
+  between poses.
+* actor_prepass.wesl adapts render/pbr_prepass.wesl with per-pixel
+  obstruction handling and character surface details.
+
+https://github.com/bevyengine/bevy/tree/a0577b5c6a7b208719dd761c5c6a7a539e472a97/crates/bevy_pbr/src/prepass
+
 These upstream license texts apply to the Bevy material. Other components
 have their own terms.
 

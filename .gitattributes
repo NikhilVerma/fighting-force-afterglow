@@ -2,5 +2,7 @@
 native/** -text
 SOURCE.sha256 text eol=lf
 THIRD-PARTY-NOTICES.txt -text
+SHADER-NOTICE.txt text eol=lf
+LICENSE text eol=lf
 *.py text eol=lf
 *.md text eol=lf

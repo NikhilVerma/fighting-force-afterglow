@@ -1,6 +1,6 @@
 # About the rebuild
 
-The Windows version of Fighting Force is the reference. We studied how the PC program reads its data, how fighters and stage objects interact, and how the camera, HUD and encounters respond to input. The new engine expresses these behaviours in Rust and uses Bevy for the application, rendering and input.
+The Windows version of Fighting Force is the reference. We used disassembly, decompilation and comparisons with the running PC game to study how it reads its data, how fighters and stage objects interact, and how the camera, HUD and encounters respond to input. The new engine expresses these behaviours in Rust and uses Bevy for the application, rendering and input.
 
 A player still needs the original PC installation. The rebuild reads data from the installed executable and archives. It runs as its own process alongside the original files.
 
@@ -33,4 +33,10 @@ The original executable, game archives, disassembly, decompiler output, memory s
 - The lighting maps use [Venice Sunset](https://polyhaven.com/a/venice_sunset), [Empty Warehouse 01](https://polyhaven.com/a/empty_warehouse_01) and [Kloofendal 48d Partly Cloudy](https://polyhaven.com/a/kloofendal_48d_partly_cloudy) from Poly Haven under [CC0](https://polyhaven.com/license).
 - The city, fixtures, wardrobe, paving and paving-height PNGs under [Afterglow art](native/bevy_mvp/art/afterglow) are generated surface resources. They are separate from the original game artwork.
 
-The source is public for review and local builds. No project-wide open-source license has been selected. Third-party components retain their own terms. No rights to the original game or its assets are granted here.
+## Licence
+
+The [MIT licence](LICENSE) covers the Afterglow contributions in this repository, including the Rust implementation, build scripts, original shader work and documentation. It also applies to the extent the contributors hold rights in the new icon, generated surface resources and material mappings. Keep the licence and copyright notice with copies or substantial portions of this work.
+
+This grant covers only rights held by the Afterglow contributors. The original game, its characters, music, artwork and other game content belong to their respective owners. The gallery screenshots and videos illustrate the project and are outside this grant. No rights to names, logos or trade marks are granted. You still need your own compatible installation.
+
+Other contributors' and suppliers' materials retain their own terms. Keep the [third-party notices](THIRD-PARTY-NOTICES.txt) and [shader notice](SHADER-NOTICE.txt) with redistributed binaries. The two cinematic shaders and the actor motion and prepass shaders draw on Bevy 0.20.1 under MIT or Apache-2.0. The Barlow fonts use the SIL Open Font License 1.1. The lighting sources listed above are CC0.
