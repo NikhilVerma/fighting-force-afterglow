@@ -2,6 +2,8 @@
 
 Start with the [Windows preview release](https://github.com/NikhilVerma/fighting-force-afterglow/releases/tag/v0.1.0).
 
+Version 0.1.0 is unsigned. See the [code signing policy](SIGNING.md) and [privacy policy](PRIVACY.md).
+
 ## Check your edition
 
 Use 64-bit Windows. Open the folder containing the original `FFORCE.EXE`. It needs the complete `WADS` folder from the same installation. Keep a backup of your installation.

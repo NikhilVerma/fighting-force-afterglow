@@ -30,6 +30,14 @@ The first command checks the 899 recorded files without starting Cargo. The seco
 
 The [checksum list](SOURCE.sha256) covers 896 compiler inputs and three Bevy notice files. Its SHA-256 is `bfc2f48a05bd2a92386e2c700b73ed628c9c59e409f9ac0ad34435339f07d21d`. This check compares a checkout to the published inputs. It does not establish that independently linked binaries have the same bytes.
 
+## Inspect a build from GitHub
+
+The [Windows build](https://github.com/NikhilVerma/fighting-force-afterglow/actions/workflows/windows.yml) runs only when a maintainer selects **Run workflow** on `main`. It uses a fresh GitHub-hosted Windows runner, compares the full list of tracked files under `native` with the manifest, then builds without the original game. The run page identifies the exact commit. Its summary shows the candidate EXE hash.
+
+The unsigned candidate is available to signed-in reviewers for seven days. In the extracted folder, compare `Get-FileHash -Algorithm SHA256 -LiteralPath '.\Fighting Force - Afterglow.exe'` with `sha256` in `BUILD.json` and the run summary. Compare the receipt's `commit` with the commit on that run. The artifact archive has its own separate hash.
+
+These review builds do not publish or replace downloads. See the [code signing policy](SIGNING.md) for release checks. For v0.1.0 itself, use the tagged source above.
+
 ## Build with Cargo after making changes
 
 Use this command directly if you edited the sources or prefer to build without Python. It uses the same package settings and skips the input check and path remapping.

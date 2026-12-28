@@ -18,6 +18,8 @@ Fighting Force runs in a new Windows engine built with Rust and Bevy. Bring your
 
 The [0.1.0 preview][release] is unsigned. The download includes the new program, setup notes and third-party notices. You supply the game data. No emulator, mod manager or Rust installation is required to play.
 
+[Code signing policy](SIGNING.md) · [Privacy](PRIVACY.md) · [MIT licence and scope](PROJECT.md#licence)
+
 | Classic · first launch | Afterglow · optional |
 | --- | --- |
 | ![The new title screen with Classic selected and all four fighters available](docs/images/menu-home.webp) | ![The same title screen with Afterglow selected, a purple skyline and wet pavement](docs/images/menu-afterglow.webp) |
@@ -204,6 +206,8 @@ This is a **preview**. Enemy attack pacing, combat timing, collision, camera mov
 ## Build and inspect the game
 
 [Download the Rust source][source] · [Build on Windows](BUILDING.md) · [Game rules](native/pc_first_level_core.rs) · [Bevy systems](native/bevy_mvp/src/remaster) · [How we check the rebuild](PROJECT.md#how-we-check-it)
+
+Afterglow's own contributions are available under the [MIT licence](LICENSE). Check the [licence scope and third-party credits](PROJECT.md#licence) before reusing material. The original game and its artwork remain with their owners.
 
 The game runs as its own process. It reads the installed PC executable as data and gets models, sounds, textures and stage records from your archives. The simulation advances at 30 ticks per second. Rendering runs separately. The [asset loader](native/pc_asset_repository.rs) also supports ordered `--mod` folders for individual records or entire WAD overrides.
 
